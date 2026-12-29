@@ -9,6 +9,10 @@
 
 A dedicated build for **Operation Chimera 11726982**. Try the local training range and CQB with stereo rendering and tracked controls. For the main Siege build use the [standard launcher](https://github.com/Monsterdeadwood/SiegeVR/releases/latest).
 
+[![The Operation Chimera home screen with Custom Game selected](assets/gameplay.png)](assets/gameplay.png)
+
+*The Operation Chimera home screen with Custom Game selected.*
+
 ### Getting started
 
 Download **SiegeVR_Chimera.exe**. Use **Files** to select your local Chimera installation and **Play in VR** to start with the active OpenXR runtime. The launcher includes the mod and runtime checker. You supply the game.
