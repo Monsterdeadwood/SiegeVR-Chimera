@@ -1,33 +1,21 @@
-# Rainbow Six Siege VR · Chimera
-
-**STATUS: PROTOTYPE** &nbsp; · &nbsp; Chimera 1.18 &nbsp; · &nbsp; Windows + OpenXR
+# Rainbow Six Siege VR · Return to Shadow Legacy
 
 > [!IMPORTANT]
-> **[Download Rainbow Six Siege VR · Chimera · Chimera 1.18 (EXE)](https://github.com/Monsterdeadwood/SiegeVR-Chimera/releases/download/chimera-vr-1.18/SiegeVR_Chimera.exe)** · [Release notes](https://github.com/Monsterdeadwood/SiegeVR-Chimera/releases/latest)
+> **[Download Siege VR R601 · Launcher 1.2.57 for Windows](https://github.com/Monsterdeadwood/SiegeVR/releases/download/r601-launcher-1.2.57/Siege_VR_Launcher_1.2.57.exe)**
 >
-> Bring your own copy of the game. The Windows launcher includes the VR components.
+> Use this launcher for **Year 5, Season 3 · Shadow Legacy**. The download includes the complete R601 mod.
 
-A dedicated build for **Operation Chimera 11726982**. Try the local training range and CQB with stereo rendering and tracked controls. For the main Siege build use the [standard launcher](https://github.com/Monsterdeadwood/SiegeVR/releases/latest).
+### If you downloaded Chimera 1.18
 
-[![The Operation Chimera home screen with Custom Game selected](assets/gameplay.png)](assets/gameplay.png)
+1. Close Siege and the Chimera launcher.
+2. Open **Siege_VR_Launcher_1.2.57.exe** from the link above.
+3. Use your **Shadow Legacy** installation (Steam build **15018155**). Keep the Chimera game files in their own folder.
 
-*The Operation Chimera home screen with Custom Game selected.*
+If you already use the standard Siege VR launcher, select **Check for updates**. For LAN, use R601 on both PCs.
 
-### Getting started
+**Microphone** · The launcher defaults to open mic. Choose **Push to talk** or **Voice off** before playing if you prefer.
 
-Download **SiegeVR_Chimera.exe**. Use **Files** to select your local Chimera installation and **Play in VR** to start with the active OpenXR runtime. The launcher includes the mod and runtime checker. You supply the game.
-
-The PC build is experimental. Use **Save report** if startup fails. Report the game build, headset, runtime and training mission.
-
-### Optional Quest 3 experiment · 1.16
-
-[Windows USB helper for Quest 3](https://github.com/Monsterdeadwood/SiegeVR-Chimera/releases/download/chimera-vr-1.18/SiegeQuestVR-1.16.exe) · This is a separate **research build** for an existing WinlatorXR dawn-42 setup with container 3 and Chimera installed at `/sdcard/Download/Siege-Chimera`. The headset ran CQB with simulated tracking. Output through the headset’s native OpenXR runtime and Touch input remain unconfirmed. Keep the PC launcher above for ordinary PC VR tests.
-
-### Playtest feedback
-
-[Report an issue](https://github.com/Monsterdeadwood/SiegeVR-Chimera/issues) · [Flat2VR Discord](https://discord.gg/P4q9zt7ek)
-
-Tell me which headset and runtime you used, what you tried and where it happened. Check any log for private information before sharing it.
+[Setup guide](https://github.com/Monsterdeadwood/SiegeVR#readme) · [R601 release and manual ZIP](https://github.com/Monsterdeadwood/SiegeVR/releases/tag/r601-launcher-1.2.57) · [Siege VR Discord](https://discord.gg/QNG5QSgdE)
 
 ## Other VR mods
 
