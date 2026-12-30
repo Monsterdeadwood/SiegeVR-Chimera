@@ -1,0 +1,34 @@
+name: Return Siege VR players to Shadow Legacy R601
+on:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/withdraw-chimera-118.yml']
+permissions:
+  contents: write
+jobs:
+  recover:
+    if: github.repository == 'Monsterdeadwood/SiegeVR-Chimera'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Verify the official R601 launcher
+        run: |
+          set -eu
+          curl --proto '=https' -fLsS --retry 2 -o Siege_VR_Launcher_1.2.57.exe 'https://github.com/Monsterdeadwood/SiegeVR/releases/download/r601-launcher-1.2.57/Siege_VR_Launcher_1.2.57.exe'
+          echo '309a02671ca09b2949ea590ff82a11a70a7977890abee1923a063c0ccefccd21  Siege_VR_Launcher_1.2.57.exe' | sha256sum --check
+      - name: Withdraw only the Windows Chimera 1.18 build and give players the official R601 launcher
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -eu
+          repo=Monsterdeadwood/SiegeVR-Chimera
+          rel="repos/$repo/releases/502859236"
+          gh api "$rel" > before.json
+          jq -e '.id == 502859236 and .tag_name == "chimera-vr-1.18" and (.assets | any(.id == 966855791 and .name == "SiegeVR_Chimera.exe" and .digest == "sha256:df5483feed3f77943b45f2f03dc016e3c0dad117e61ac3b0f3a48f7326a1c654"))' before.json
+          cat > recovery.json <<'JSON'
+          {"name":"Siege VR · Return to R601 · Shadow Legacy","body":"**[Download the standard Siege VR R601 launcher for Windows](https://github.com/Monsterdeadwood/SiegeVR/releases/download/r601-launcher-1.2.57/Siege_VR_Launcher_1.2.57.exe)**\n\nUse **Year 5, Season 3 · Shadow Legacy** (Steam build **15018155**). This is the original R601 package inside Launcher 1.2.57.\n\nIf you opened Chimera 1.18, close the game and Chimera. Download the standard launcher above and open it with your Shadow Legacy installation. Keep your Chimera files separate. Chimera 1.18 cannot update itself to the standard launcher.\n\nIf you already use the standard launcher, select **Check for updates**. Use R601 on both PCs for LAN. The launcher defaults to open mic. Choose **Push to talk** or **Voice off** before playing if you prefer.\n\n[Setup guide](https://github.com/Monsterdeadwood/SiegeVR#readme) · [R601 release and manual ZIP](https://github.com/Monsterdeadwood/SiegeVR/releases/tag/r601-launcher-1.2.57) · [Siege VR Discord](https://discord.gg/QNG5QSgdE)\n\nThe separate Quest 3 USB helper 1.16 is for the earlier Android experiment only. Use **Siege_VR_Launcher_1.2.57.exe** for PC VR."}
+          JSON
+          gh api --method PATCH "$rel" --input recovery.json --silent
+          gh api --method DELETE "repos/$repo/releases/assets/966855791" --silent
+          gh release upload chimera-vr-1.18 --repo "$repo" 'Siege_VR_Launcher_1.2.57.exe'
+          gh api "$rel" | jq -e '(.assets | all(.id != 966855791)) and (.assets | any(.name == "Siege_VR_Launcher_1.2.57.exe" and .digest == "sha256:309a02671ca09b2949ea590ff82a11a70a7977890abee1923a063c0ccefccd21"))'
